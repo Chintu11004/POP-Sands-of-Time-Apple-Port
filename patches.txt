@@ -1,3 +1,4 @@
 # Guest instructions replaced: "address C code" per line, or "address @call N_name" to call a native function
 # (defined in src/) in place of the instruction.
 # Example: 401234 @call N_my_hook
+416e52 goto L_416ea1;

@@ -12,6 +12,7 @@ BUNDLE_ID = com.example.pop-sot-recomp
 GAME_SRC  = src/game.c
 NATIVE    = native.txt
 PATCHES   = patches.txt
+PYTHON    = .venv/bin/python
 # dxvk: the game's Direct3D 9 calls run on DXVK, for getting the game going; none: the project renders natively
 D3D9_BACKEND = none
 WMV = 0
@@ -21,3 +22,12 @@ include $(FW)/win32/win32.mk
 build: boot
 package: app
 .PHONY: build package
+# make play:   compile what changed, then run the game
+# make replay: translate the game again first (after editing patches.txt or native.txt)
+play:
+	$(MAKE) -s -j8 build
+	$(BUILD)/$(APP_NAME) --image $(GAME_EXE)
+replay:
+	$(MAKE) -s gen
+	$(MAKE) play
+.PHONY: play replay
