@@ -1,0 +1,7 @@
+{
+  "name": "POPSOT-Recomp",
+  "target": "win32",
+  "game_folder": "POP_SOT",
+  "game_file": "POP.EXE",
+  "env_prefix": "POPSOT"
+}
