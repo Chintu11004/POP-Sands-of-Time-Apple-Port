@@ -5,6 +5,7 @@
 //                POPSOT_GAME_DIR, else the Steam library's steamapps/common/POP_SOT
 //   --image:     the executable to load; by default orig.exe in the app's Resources or next to this binary
 #include "rt32.h"
+#include "mtl_render.h"
 #include <strings.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -89,6 +90,8 @@ int main(int argc, char **argv) {
         perror("chdir");
         return 1;
     }
+
+    mtlr_init();
     rt_init(image);
     rt_run();
     return 0;

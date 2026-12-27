@@ -13,8 +13,9 @@ GAME_SRC  = src/game.c
 NATIVE    = native.txt
 PATCHES   = patches.txt
 PYTHON    = .venv/bin/python
+export PATH := $(CURDIR)/.venv/bin:$(PATH)
 # dxvk: the game's Direct3D 9 calls run on DXVK, for getting the game going; none: the project renders natively
-D3D9_BACKEND = none
+D3D9_BACKEND = metal
 WMV = 0
 DISCOVER2 = 1
 include $(FW)/win32/win32.mk
